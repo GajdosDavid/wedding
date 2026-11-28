@@ -32,13 +32,62 @@
     </nav>
   </header>
 
+  <!-- ============ CLIMBER SCROLL INDICATOR ============ -->
+  <!-- The climber climbs the rope as you scroll; bolts are positioned at sections by JS. -->
+  <nav class="climb" id="climb" aria-label="Postup stránkou">
+    <div class="climb__track" id="climbTrack">
+      <div class="climb__route"></div>
+      <div class="climb__rope"></div>
+      <a class="climb__bolt" href="#home" data-section="home"><span>Úvod</span></a>
+      <a class="climb__bolt" href="#story" data-section="story"><span>Náš příběh</span></a>
+      <a class="climb__bolt" href="#gallery" data-section="gallery"><span>Fotky</span></a>
+      <a class="climb__bolt" href="#details" data-section="details"><span>Svatební den</span></a>
+      <a class="climb__anchor" href="#rsvp" aria-label="Vrchol: potvrzení účasti">
+        <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 19 12 4l10 15z"/><path class="climb__flag" d="M12 4V0l5 1.6-5 1.6"/></svg>
+        <span>Vrchol: potvrzení účasti</span>
+      </a>
+      <div class="climb__climber" id="climber">
+        <!-- Seen from behind. Limbs are posed by JS (simple 2-bone IK) as you scroll. -->
+        <svg viewBox="0 0 40 56" aria-hidden="true">
+          <g id="climberBody">
+            <!-- legs -->
+            <path class="cl-leg" id="legL" d="M17.5 31 15 41 14 50"/>
+            <path class="cl-leg" id="legR" d="M22.5 31 25 41 26 50"/>
+            <ellipse class="cl-shoe" id="footL" cx="14" cy="51" rx="2.6" ry="1.8"/>
+            <ellipse class="cl-shoe" id="footR" cx="26" cy="51" rx="2.6" ry="1.8"/>
+            <!-- torso -->
+            <g id="torso">
+              <path class="cl-shirt" d="M14.5 16.5q5.5-2.5 11 0l-1 13.5h-9z"/>
+              <path class="cl-harness" d="M15.3 29.6h9.4"/>
+              <path class="cl-harness cl-harness--loop" d="M16.4 30.8q1.6 2.6 3.6 1.2 2-1.4 3.6-1.2"/>
+              <circle class="cl-chalk" cx="22.6" cy="32" r="1.4"/>
+            </g>
+            <!-- arms -->
+            <path class="cl-arm" id="armL" d="M15.5 17.5 10 11 9 3"/>
+            <path class="cl-arm" id="armR" d="M24.5 17.5 30 11 31 3"/>
+            <circle class="cl-hand" id="handL" cx="9" cy="3" r="1.7"/>
+            <circle class="cl-hand" id="handR" cx="31" cy="3" r="1.7"/>
+            <!-- head + helmet -->
+            <g id="head">
+              <rect class="cl-neck" x="18.6" y="12.5" width="2.8" height="3" rx="1"/>
+              <circle class="cl-hair" cx="20" cy="10" r="3.9"/>
+              <path class="cl-helmet" d="M15.4 10.2a4.6 4.6 0 0 1 9.2 0z"/>
+              <path class="cl-helmet-strap" d="M16.2 10.4 17.4 13M23.8 10.4 22.6 13"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </nav>
+
   <!-- ============ HERO ============ -->
   <section class="hero" id="home">
     <div class="hero__stars" aria-hidden="true"></div>
 
     <div class="hero__content">
       <p class="hero__eyebrow">Bereme se</p>
-      <h1 class="hero__names">Leona <span>&amp;</span> David</h1>
+      <!-- Easter egg: click "Leona" (or type "tanec") -->
+      <h1 class="hero__names"><span class="egg-name" id="leonaName">Leona</span> <span class="amp">&amp;</span> David</h1>
       <!-- EDIT: wedding date (text shown to guests) -->
       <p class="hero__date">sobota 11. září 2027</p>
       <!-- EDIT: venue (short) -->
@@ -69,6 +118,16 @@
         <!-- summit flag -->
         <path class="flag-pole" d="M700 161v-26"/>
         <path class="flag" d="m700 135 20 7-20 7z"/>
+        <!-- easter egg: dancer on the summit (hidden until triggered) -->
+        <g class="dancer" transform="translate(714 156) scale(.52)">
+          <g class="dancer__body">
+            <circle cx="25" cy="7" r="3.2"/>
+            <path d="M24.5 11 23 23M24 14q5-1 10-9M24 14l-10 4M23 22q-6 6-9 11 9-2 18 1-5-6-9-12M20 33l-1.5 11M27 33.5l9 6.5"/>
+          </g>
+          <text class="note" x="36" y="4">&#9834;</text>
+          <text class="note note--2" x="44" y="16">&#9835;</text>
+          <text class="note note--3" x="2" y="10">&#9834;</text>
+        </g>
       </g>
       <g class="layer layer--forest" data-speed="0.08">
         <path d="M0 360 140 330l120 20 140-30 120 30 100-10 140 15 120-30 120 25 150-30 150 25 140-15v70H0z"/>
@@ -76,6 +135,22 @@
         <path d="m95 345 9-26 9 26zm30-8 7-20 7 20zm260-8 9-28 9 28zm22 6 7-20 7 20zm440 4 8-24 8 24zm265-12 9-28 9 28zm24 8 7-20 7 20zm215 5 8-24 8 24z"/>
       </g>
       <path class="layer layer--front" d="M0 400V382q360-30 720-6t720-8v32z"/>
+      <!-- Leona's dog (dachshund x labrador), waiting at the trailhead -->
+      <g class="dog dog--hero" transform="translate(556 347) scale(.42)">
+          <g class="dog__tail-wrap"><path class="dog__tail" d="M32 28Q18 25 12 13"/></g>
+          <rect x="28" y="22" width="58" height="19" rx="9.5"/>
+          <ellipse cx="80" cy="31" rx="11" ry="11"/>
+          <path d="M76 26 86 9l13 4-7 19z"/>
+          <ellipse cx="95" cy="13" rx="10" ry="8.5"/>
+          <rect x="97" y="11" width="16" height="9" rx="4.5"/>
+          <rect x="32" y="34" width="6" height="18" rx="3"/>
+          <rect x="41" y="34" width="6" height="18" rx="3"/>
+          <rect x="73" y="36" width="6" height="16" rx="3"/>
+          <rect x="82" y="36" width="6" height="16" rx="3"/>
+          <path class="dog__ear" d="M89 6q-7 3-5 15 5 0 8-8z"/>
+          <path class="dog__collar" d="m81 17 14 5"/>
+          <circle class="dog__eye" cx="99.5" cy="10.5" r="1.3"/>
+      </g>
     </svg>
 
     <a href="#story" class="hero__scroll" aria-label="Posunout dolů"></a>
@@ -114,12 +189,12 @@
       <div class="about">
         <article class="about__card reveal">
           <div class="about__icon" aria-hidden="true">
-            <!-- dancer -->
-            <svg viewBox="0 0 48 48"><circle cx="25" cy="7" r="3.2"/><path d="M24.5 11 23 23M24 14q5-1 10-9M24 14l-10 4M23 22q-6 6-9 11 9-2 18 1-5-6-9-12M20 33l-1.5 11M27 33.5l9 6.5"/></svg>
+            <!-- edelweiss -->
+            <svg viewBox="0 0 48 48"><path d="M24 15Q21 9 24 3q3 6 0 12z"/><path d="M24 15Q21 9 24 3q3 6 0 12z" transform="rotate(60 24 18)"/><path d="M24 15Q21 9 24 3q3 6 0 12z" transform="rotate(120 24 18)"/><path d="M24 15Q21 9 24 3q3 6 0 12z" transform="rotate(180 24 18)"/><path d="M24 15Q21 9 24 3q3 6 0 12z" transform="rotate(240 24 18)"/><path d="M24 15Q21 9 24 3q3 6 0 12z" transform="rotate(300 24 18)"/><circle cx="24" cy="18" r="2.6"/><path d="M24 33v12M24 41q-6-1-8-6 6 0 8 6"/></svg>
           </div>
           <h3>Leona</h3>
-          <p class="about__tag">tanečnice</p>
-          <p>Pár slov o Leoně — co ráda tančí, co ji baví a čím je výjimečná.</p>
+          <p class="about__tag">srdcem v horách</p>
+          <p>Pár slov o Leoně — co ji baví a čím je výjimečná.</p>
         </article>
 
         <article class="about__card about__card--together reveal">
@@ -142,6 +217,33 @@
           <p>Pár slov o Davidovi — kam nejraději jezdí, co ho baví a čím je výjimečný.</p>
         </article>
       </div>
+
+      <!-- The dog — EDIT name and text -->
+      <article class="dog-card reveal">
+        <svg class="dog-card__art" viewBox="0 0 120 60" aria-hidden="true">
+          <path class="dog-card__ground" d="M4 52.5h112"/>
+          <g class="dog">
+          <g class="dog__tail-wrap"><path class="dog__tail" d="M32 28Q18 25 12 13"/></g>
+          <rect x="28" y="22" width="58" height="19" rx="9.5"/>
+          <ellipse cx="80" cy="31" rx="11" ry="11"/>
+          <path d="M76 26 86 9l13 4-7 19z"/>
+          <ellipse cx="95" cy="13" rx="10" ry="8.5"/>
+          <rect x="97" y="11" width="16" height="9" rx="4.5"/>
+          <rect x="32" y="34" width="6" height="18" rx="3"/>
+          <rect x="41" y="34" width="6" height="18" rx="3"/>
+          <rect x="73" y="36" width="6" height="16" rx="3"/>
+          <rect x="82" y="36" width="6" height="16" rx="3"/>
+          <path class="dog__ear" d="M89 6q-7 3-5 15 5 0 8-8z"/>
+          <path class="dog__collar" d="m81 17 14 5"/>
+          <circle class="dog__eye" cx="99.5" cy="10.5" r="1.3"/>
+          </g>
+        </svg>
+        <div class="dog-card__text">
+          <p class="about__tag">nejvěrnější člen výpravy</p>
+          <h3>Jméno pejska</h3>
+          <p>Černý kříženec jezevčíka a labradora. Krátké nožky, velké srdce — a na vrcholu je stejně vždycky první.</p>
+        </div>
+      </article>
 
       <!-- Our journey as a climbing route — EDIT years and texts, add/remove pitches freely -->
       <h3 class="route__title reveal">Naše cesta</h3>
