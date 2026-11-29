@@ -32,54 +32,6 @@
     </nav>
   </header>
 
-  <!-- ============ CLIMBER SCROLL INDICATOR ============ -->
-  <!-- The climber climbs the rope as you scroll; bolts are positioned at sections by JS. -->
-  <nav class="climb" id="climb" aria-label="Postup stránkou">
-    <div class="climb__track" id="climbTrack">
-      <div class="climb__route"></div>
-      <div class="climb__rope"></div>
-      <a class="climb__bolt" href="#home" data-section="home"><span>Úvod</span></a>
-      <a class="climb__bolt" href="#story" data-section="story"><span>Náš příběh</span></a>
-      <a class="climb__bolt" href="#gallery" data-section="gallery"><span>Fotky</span></a>
-      <a class="climb__bolt" href="#details" data-section="details"><span>Svatební den</span></a>
-      <a class="climb__anchor" href="#rsvp" aria-label="Vrchol: potvrzení účasti">
-        <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 19 12 4l10 15z"/><path class="climb__flag" d="M12 4V0l5 1.6-5 1.6"/></svg>
-        <span>Vrchol: potvrzení účasti</span>
-      </a>
-      <div class="climb__climber" id="climber">
-        <!-- Seen from behind. Limbs are posed by JS (simple 2-bone IK) as you scroll. -->
-        <svg viewBox="0 0 40 56" aria-hidden="true">
-          <g id="climberBody">
-            <!-- legs -->
-            <path class="cl-leg" id="legL" d="M17.5 31 15 41 14 50"/>
-            <path class="cl-leg" id="legR" d="M22.5 31 25 41 26 50"/>
-            <ellipse class="cl-shoe" id="footL" cx="14" cy="51" rx="2.6" ry="1.8"/>
-            <ellipse class="cl-shoe" id="footR" cx="26" cy="51" rx="2.6" ry="1.8"/>
-            <!-- torso -->
-            <g id="torso">
-              <path class="cl-shirt" d="M14.5 16.5q5.5-2.5 11 0l-1 13.5h-9z"/>
-              <path class="cl-harness" d="M15.3 29.6h9.4"/>
-              <path class="cl-harness cl-harness--loop" d="M16.4 30.8q1.6 2.6 3.6 1.2 2-1.4 3.6-1.2"/>
-              <circle class="cl-chalk" cx="22.6" cy="32" r="1.4"/>
-            </g>
-            <!-- arms -->
-            <path class="cl-arm" id="armL" d="M15.5 17.5 10 11 9 3"/>
-            <path class="cl-arm" id="armR" d="M24.5 17.5 30 11 31 3"/>
-            <circle class="cl-hand" id="handL" cx="9" cy="3" r="1.7"/>
-            <circle class="cl-hand" id="handR" cx="31" cy="3" r="1.7"/>
-            <!-- head + helmet -->
-            <g id="head">
-              <rect class="cl-neck" x="18.6" y="12.5" width="2.8" height="3" rx="1"/>
-              <circle class="cl-hair" cx="20" cy="10" r="3.9"/>
-              <path class="cl-helmet" d="M15.4 10.2a4.6 4.6 0 0 1 9.2 0z"/>
-              <path class="cl-helmet-strap" d="M16.2 10.4 17.4 13M23.8 10.4 22.6 13"/>
-            </g>
-          </g>
-        </svg>
-      </div>
-    </div>
-  </nav>
-
   <!-- ============ HERO ============ -->
   <section class="hero" id="home">
     <div class="hero__stars" aria-hidden="true"></div>
@@ -105,14 +57,14 @@
     </div>
 
     <!-- Mountains — layers move at different speeds on scroll (parallax) -->
-    <svg class="hero__mountains" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <svg class="hero__mountains" viewBox="-400 50 2240 350" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <circle class="sun" cx="1000" cy="150" r="56" data-speed="0.45"/>
       <g class="layer layer--far" data-speed="0.32">
-        <path d="M0 300 120 210l80 40 130-120 90 70 100-50 120-90 120 110 100-50 120 80 120-90 120 80 120-50 100 60v200H0z"/>
+        <path d="M-400 230-300 170-190 240-80 200 0 300 120 210l80 40 130-120 90 70 100-50 120-90 120 110 100-50 120 80 120-90 120 80 120-50 100 60 100 60 120-110 100 80 80-40v210H-400z"/>
         <path class="snow" d="M640 60 600 90l15-4 13 10 14-10 14 9 16.7-5zM330 130l-27 25 13-4 11 9 13-10 10 7 12-2zm770-20-33 25 13-4 12 8 12-9 14 7 19-2z"/>
       </g>
       <g class="layer layer--mid" data-speed="0.2">
-        <path d="M0 330 90 280l90 20 120-70 80 40 90-60 90 40 140-90 100 80 100-20 110 50 110-70 110 60 100-30 110 40v130H0z"/>
+        <path d="M-400 300-300 250-200 290-100 240 0 330 90 280l90 20 120-70 80 40 90-60 90 40 140-90 100 80 100-20 110 50 110-70 110 60 100-30 110 40 100 30 110-60 100 50 90-30v140H-400z"/>
         <!-- hiking trail to the summit -->
         <path class="trail" d="M620 345 600 315l60-20-35-35 55-30-15-35 35-33"/>
         <!-- summit flag -->
@@ -130,11 +82,11 @@
         </g>
       </g>
       <g class="layer layer--forest" data-speed="0.08">
-        <path d="M0 360 140 330l120 20 140-30 120 30 100-10 140 15 120-30 120 25 150-30 150 25 140-15v70H0z"/>
+        <path d="M-400 350-260 325-120 345 0 360 140 330l120 20 140-30 120 30 100-10 140 15 120-30 120 25 150-30 150 25 140-15 140 15 140-20 120 15v60H-400z"/>
         <!-- pine trees -->
-        <path d="m95 345 9-26 9 26zm30-8 7-20 7 20zm260-8 9-28 9 28zm22 6 7-20 7 20zm440 4 8-24 8 24zm265-12 9-28 9 28zm24 8 7-20 7 20zm215 5 8-24 8 24z"/>
+        <path d="m95 345 9-26 9 26zm30-8 7-20 7 20zm260-8 9-28 9 28zm22 6 7-20 7 20zm440 4 8-24 8 24zm265-12 9-28 9 28zm24 8 7-20 7 20zm215 5 8-24 8 24zM-300 340l9-26 9 26zm180 12 8-24 8 24zm1720-7 9-28 9 28zm160-8 7-20 7 20z"/>
       </g>
-      <path class="layer layer--front" d="M0 400V382q360-30 720-6t720-8v32z"/>
+      <path class="layer layer--front" d="M-400 400v-20q200-12 400 2 360-30 720-6t720-8q200-4 400 4v28z"/>
       <!-- Leona's dog (dachshund x labrador), waiting at the trailhead -->
       <g class="dog dog--hero" transform="translate(556 347) scale(.42)">
           <g class="dog__tail-wrap"><path class="dog__tail" d="M32 28Q18 25 12 13"/></g>
@@ -151,9 +103,33 @@
           <path class="dog__collar" d="m81 17 14 5"/>
           <circle class="dog__eye" cx="99.5" cy="10.5" r="1.3"/>
       </g>
+      <!-- David & Leona, holding hands right of the dog (kept near the centre so phones show them too) -->
+      <g class="couple" transform="translate(617 369)">
+        <!-- David (180 cm) -->
+        <ellipse class="couple__shoe" cx="-2.8" cy="-.8" rx="2.4" ry="1.1"/>
+        <ellipse class="couple__shoe" cx="2.8" cy="-.8" rx="2.4" ry="1.1"/>
+        <path class="couple__jeans" d="M-4.7-19-4.3-1H-1l.7-11h.6L1-1h3.3l.4-18z"/>
+        <path class="couple__arm couple__arm--david" d="M-7-29.5q-2.2 5.5-1.8 11.5M7-29.5q2.3 5.5 3.7 11"/>
+        <path class="couple__shirt" d="M-7.3-31q7.3-2.2 14.6 0l-1.1 7-1.1 5.5H-4.9l-1.1-5.5z"/>
+        <ellipse class="couple__shirt" cx="-7" cy="-29" rx="2.2" ry="2.6"/>
+        <ellipse class="couple__shirt" cx="7" cy="-29" rx="2.2" ry="2.6"/>
+        <rect class="couple__skin" x="-1.4" y="-34" width="2.8" height="3"/>
+        <ellipse class="couple__skin" cx="0" cy="-36.6" rx="3.2" ry="3.7"/>
+        <path class="couple__hair--brown" d="M-3.3-37q-.3-4.4 3.3-4.3 3.8-.1 3.3 4.3-.7-2.3-3.3-2.3-2.4-.1-3.3 2.3z"/>
+        <!-- Leona (160 cm) -->
+        <path class="couple__hair--blonde" d="M13.6-33q-.4-5.6 3.4-5.6t3.4 5.6l.6 6.5q-4 1-8 0z"/>
+        <ellipse class="couple__shoe" cx="15.1" cy="-.7" rx="1.7" ry=".9"/>
+        <ellipse class="couple__shoe" cx="18.9" cy="-.7" rx="1.7" ry=".9"/>
+        <path class="couple__jeans" d="M13.1-17q0 4 1.5 16h1.7l.5-13h.4l.5 13h1.7q1.5-12 1.5-16z"/>
+        <path class="couple__arm" d="M13.3-27q-1.7 4.5-1.8 8.5M20.7-27q1.9 4.5 2.1 9"/>
+        <path class="couple__top" d="M13.2-28q3.8-1.5 7.6 0l-.6 6q-.3 2 1 4.8H12.8q1.3-2.8 1-4.8z"/>
+        <circle class="couple__skin" cx="11.1" cy="-18.4" r="1.3"/>
+        <rect class="couple__skin" x="16" y="-30.8" width="2" height="2.8"/>
+        <ellipse class="couple__skin" cx="17" cy="-33.2" rx="2.9" ry="3.3"/>
+        <path class="couple__hair--blonde" d="M14.1-33.6q.1-3.7 2.9-3.6 2.9-.1 2.9 3.6-1.3-2-3.5-1.7-1.4.3-2.3 1.7z"/>
+      </g>
     </svg>
 
-    <a href="#story" class="hero__scroll" aria-label="Posunout dolů"></a>
   </section>
 
   <!-- ============ OUR STORY ============ -->
