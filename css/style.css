@@ -286,14 +286,25 @@ p { margin: 0 0 1em; }
 
 /* David & Leona next to the dog */
 .couple__skin { fill: #e2ad86; }
-.couple__arm { fill: none; stroke: #e2ad86; stroke-width: 2.2; stroke-linecap: round; }
-.couple__arm--david { stroke-width: 2.8; }
-.couple__shirt { fill: #7a4f9e; }
-.couple__top { fill: #e88aa8; }
-.couple__jeans { fill: #5a7398; }
+.couple__arm { fill: none; stroke: #e2ad86; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.couple__sleeve { fill: none; stroke: #232b36; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.couple__suit { fill: #232b36; }
+.couple__shirt { fill: #f4f2ee; }
+.couple__bowtie { fill: #141414; }
+.couple__dress { fill: #f7f2e8; }
+.couple__sash { stroke: #e3cfa6; stroke-width: 1; }
+.couple__veil { fill: #fff; opacity: .6; }
 .couple__shoe { fill: #141414; }
 .couple__hair--brown { fill: #5a3a24; }
 .couple__hair--blonde { fill: #ecca7e; }
+/* both wave at the guests every few seconds: the forearm swings around the elbow */
+.couple__wave { transform-box: fill-box; transform-origin: 50% 100%; animation: wave 4s ease-in-out infinite; }
+.couple__wave--leona { animation-delay: .5s; }
+@keyframes wave {
+  0%, 50%, 100% { transform: rotate(0); }
+  10%, 30% { transform: rotate(-14deg); }
+  20%, 40% { transform: rotate(14deg); }
+}
 
 /* The Passat — change --car to match the real paint */
 .car { --car: #17191c; }
@@ -373,7 +384,7 @@ p { margin: 0 0 1em; }
 .ph {
   position: relative;
   background:
-    url("../images/topo.svg") center / 400px,
+    url("../images/topo.svg") center / cover no-repeat,
     linear-gradient(160deg, #e3ddd0, #d6cfbf);
 }
 .ph::after {
@@ -433,7 +444,7 @@ p { margin: 0 0 1em; }
   text-align: center;
 }
 .about__card--together {
-  background: var(--forest) url("../images/topo.svg") center / 500px;
+  background: var(--forest) url("../images/topo.svg") center / cover no-repeat;
   color: #eef0ea;
   border-color: var(--forest);
   transform: translateY(-1.25rem);
@@ -590,7 +601,7 @@ p { margin: 0 0 1em; }
 /* ---------- Gallery ---------- */
 .gallery {
   --bg: var(--stone);
-  background: url("../images/topo.svg") center / 600px, var(--stone);
+  background: url("../images/topo.svg") center / cover no-repeat, var(--stone);
 }
 .gallery__grid {
   display: grid;
@@ -949,9 +960,10 @@ p { margin: 0 0 1em; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .dog__tail-wrap { animation: none !important; }
   .car__smoke { display: none; }
+  .couple__wave { animation: none; }
 }
 
-/* ---------- Nature & camping doodles in the section margins ---------- */
+/* ---------- Wedding doodles in the section margins ---------- */
 .section > .container { position: relative; z-index: 1; }
 .doodles {
   position: absolute;
@@ -984,13 +996,14 @@ p { margin: 0 0 1em; }
 /* lines draw themselves when the doodle scrolls into view (pathLength set in JS) */
 .doodle.js-draw * { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.4s ease-in-out; }
 .doodle.is-drawn * { stroke-dashoffset: 0; }
-.doodle.is-drawn .doodle__flame { animation: flicker 2.2s ease-in-out 2.4s infinite; }
+.doodle.is-drawn .doodle__beat { animation: beat 2.4s ease-in-out 2.4s infinite; }
 .doodle.is-drawn .doodle__steam { animation: steam 3s ease-in-out 2.4s infinite; }
-.doodle__flame, .doodle__steam { transform-box: fill-box; transform-origin: 50% 100%; }
-@keyframes flicker {
-  0%, 100% { transform: scale(1, 1); }
-  30% { transform: scale(.94, 1.06) rotate(-2deg); }
-  60% { transform: scale(1.04, .95) rotate(2deg); }
+.doodle__steam { transform-box: fill-box; transform-origin: 50% 100%; }
+.doodle__beat { transform-box: fill-box; transform-origin: 50% 50%; }
+@keyframes beat {
+  0%, 40%, 100% { transform: scale(1); }
+  15% { transform: scale(1.15); }
+  28% { transform: scale(1.06); }
 }
 @keyframes steam {
   0%, 100% { opacity: 1; transform: translateY(0); }

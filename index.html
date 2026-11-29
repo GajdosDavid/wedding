@@ -108,24 +108,36 @@
       </g>
       <!-- David & Leona, holding hands right of the dog (kept near the centre so phones show them too) -->
       <g class="couple" transform="translate(632 369)">
-        <!-- David (180 cm) -->
+        <!-- David (180 cm) in a dark wedding suit -->
         <ellipse class="couple__shoe" cx="-2.8" cy="-.8" rx="2.4" ry="1.1"/>
         <ellipse class="couple__shoe" cx="2.8" cy="-.8" rx="2.4" ry="1.1"/>
-        <path class="couple__jeans" d="M-4.7-19-4.3-1H-1l.7-11h.6L1-1h3.3l.4-18z"/>
-        <path class="couple__arm couple__arm--david" d="M-7-29.5q-2.2 5.5-1.8 11.5M7-29.5q2.3 5.5 3.7 11"/>
-        <path class="couple__shirt" d="M-7.3-31q7.3-2.2 14.6 0l-1.1 7-1.1 5.5H-4.9l-1.1-5.5z"/>
-        <ellipse class="couple__shirt" cx="-7" cy="-29" rx="2.2" ry="2.6"/>
-        <ellipse class="couple__shirt" cx="7" cy="-29" rx="2.2" ry="2.6"/>
-        <rect class="couple__skin" x="-1.4" y="-34" width="2.8" height="3"/>
+        <path class="couple__suit" d="M-4.7-19-4.3-1H-1l.7-11h.6L1-1h3.3l.4-18z"/>
+        <!-- free arm: short upper arm out to the elbow, forearm waving (pivots at the elbow) -->
+        <path class="couple__sleeve" d="M-7-29.5-10-26.2"/>
+        <g class="couple__wave couple__wave--david">
+          <path class="couple__sleeve" d="M-10-26.2v-5.4"/>
+          <circle class="couple__skin" cx="-10" cy="-33" r="1.5"/>
+        </g>
+        <path class="couple__sleeve" d="M7-29.5q2.3 5.5 3.7 11"/>
+        <path class="couple__suit" d="M-7.3-31q7.3-2.2 14.6 0l-1.1 7-1.1 5.5H-4.9l-1.1-5.5z"/>
+        <ellipse class="couple__suit" cx="-7" cy="-29" rx="2.2" ry="2.6"/>
+        <ellipse class="couple__suit" cx="7" cy="-29" rx="2.2" ry="2.6"/>
+        <path class="couple__shirt" d="M-2.3-31.8h4.6L0-24.5z"/>
+        <path class="couple__bowtie" d="M-2-31.6 0-30.7l2-.9v2l-2-.9-2 .9z"/>
+        <rect class="couple__skin" x="-1.4" y="-34" width="2.8" height="2.4"/>
         <ellipse class="couple__skin" cx="0" cy="-36.6" rx="3.2" ry="3.7"/>
         <path class="couple__hair--brown" d="M-3.3-37q-.3-4.4 3.3-4.3 3.8-.1 3.3 4.3-.7-2.3-3.3-2.3-2.4-.1-3.3 2.3z"/>
-        <!-- Leona (160 cm) -->
+        <!-- Leona (160 cm) in a long wedding dress with a short veil -->
+        <path class="couple__veil" d="M18.6-36.5q4.6 2.2 5.4 12.5l-3 .4q-.3-7.6-3.6-11.4z"/>
         <path class="couple__hair--blonde" d="M13.6-33q-.4-5.6 3.4-5.6t3.4 5.6l.6 6.5q-4 1-8 0z"/>
-        <ellipse class="couple__shoe" cx="15.1" cy="-.7" rx="1.7" ry=".9"/>
-        <ellipse class="couple__shoe" cx="18.9" cy="-.7" rx="1.7" ry=".9"/>
-        <path class="couple__jeans" d="M13.1-17q0 4 1.5 16h1.7l.5-13h.4l.5 13h1.7q1.5-12 1.5-16z"/>
-        <path class="couple__arm" d="M13.3-27q-1.7 4.5-1.8 8.5M20.7-27q1.9 4.5 2.1 9"/>
-        <path class="couple__top" d="M13.2-28q3.8-1.5 7.6 0l-.6 6q-.3 2 1 4.8H12.8q1.3-2.8 1-4.8z"/>
+        <path class="couple__arm" d="M13.3-27q-1.7 4.5-1.8 8.5"/>
+        <path class="couple__arm" d="M20.7-27 23.4-24"/>
+        <g class="couple__wave couple__wave--leona">
+          <path class="couple__arm" d="M23.4-24v-4.6"/>
+          <circle class="couple__skin" cx="23.4" cy="-29.8" r="1.25"/>
+        </g>
+        <path class="couple__dress" d="M13.4-28.2q3.6-1.4 7.2 0l-.5 6.2q2.6 9 3.9 21.5H10q1.3-12.5 3.9-21.5z"/>
+        <path class="couple__sash" d="M13.9-22h6.2"/>
         <circle class="couple__skin" cx="11.1" cy="-18.4" r="1.3"/>
         <rect class="couple__skin" x="16" y="-30.8" width="2" height="2.8"/>
         <ellipse class="couple__skin" cx="17" cy="-33.2" rx="2.9" ry="3.3"/>
@@ -158,12 +170,12 @@
 
   <!-- ============ OUR STORY ============ -->
   <section class="section story" id="story">
-    <!-- Hand-drawn nature & camping doodles (drift on scroll) -->
+    <!-- Hand-drawn wedding doodles (draw in & drift on scroll) -->
     <div class="doodles" aria-hidden="true">
-      <svg class="doodle doodle--tent doodle--l doodle--t1" viewBox="0 0 64 64" data-drift="0.18"><path d="M4 54h56M10 54 32 16l22 38M32 16l-7 38M32 16l7 38M32 16V7l7 2.5-7 2.5M2 54l4-3M62 54l-4-3"/></svg>
-      <svg class="doodle doodle--pine doodle--r doodle--t2" viewBox="0 0 64 64" data-drift="-0.12"><path d="M32 4 20 22h7L16 37h9L12 54h40L39 37h9L37 22h7zM32 54v8"/></svg>
-      <svg class="doodle doodle--fern doodle--l doodle--t3" viewBox="0 0 64 64" data-drift="-0.15"><path d="M32 60V8M32 16q-7-3-11 1M32 16q7-3 11 1M32 26q-10-3-15 3M32 26q10-3 15 3M32 36q-11-2-17 5M32 36q11-2 17 5M32 47q-9-1-14 5M32 47q9-1 14 5"/></svg>
-      <svg class="doodle doodle--mug doodle--r doodle--t4" viewBox="0 0 64 64" data-drift="0.14"><path d="M14 26h28v20a7 7 0 0 1-7 7H21a7 7 0 0 1-7-7zM42 31h3.5a5.5 5.5 0 0 1 0 11H42"/><path class="doodle__steam" d="M22 20q-4-4 0-8t0-8M30 20q-4-4 0-8t0-8"/></svg>
+      <svg class="doodle doodle--rings doodle--l doodle--t1" viewBox="0 0 64 64" data-drift="0.18"><circle cx="25" cy="42" r="14"/><circle cx="25" cy="42" r="11"/><circle cx="40" cy="42" r="14"/><circle cx="40" cy="42" r="11"/><path d="M19 17h12l4 4.5-10 8.5-10-8.5zM15 21.5h20M22 17l-1.5 4.5L25 30l4.5-8.5L28 17"/><path class="doodle__beat" d="M48 8l1.2 3.3 3.3 1.2-3.3 1.2L48 17l-1.2-3.3-3.3-1.2 3.3-1.2z"/></svg>
+      <svg class="doodle doodle--bouquet doodle--r doodle--t2" viewBox="0 0 64 64" data-drift="-0.12"><circle cx="32" cy="14" r="7"/><circle cx="20" cy="21" r="6"/><circle cx="44" cy="21" r="6"/><path d="M29 14.5q1-3.5 3.5-2.5t1 4.5-4-1M17.5 21.5q1-3 3-2t.8 3.8-3.3-.8M41.5 21.5q1-3 3-2t.8 3.8-3.3-.8M17 28q-8 0-10-6 7-2 10 6zM47 28q8 0 10-6-7-2-10 6zM32 21v8M24 26l3 3M40 26l-3 3M15 29 32 59 49 29M15 29q8.5 4 17 0 8.5 4 17 0"/><path d="M32 42q-7-6-9 0 2 4 9 0zM32 42q7-6 9 0-2 4-9 0zM32 42l-3 7M32 42l3 7"/></svg>
+      <svg class="doodle doodle--rose doodle--l doodle--t3" viewBox="0 0 64 64" data-drift="-0.15"><path d="M32 27c-7 0-10-6-8-13 3 2 5 2 8-2 3 4 5 4 8 2 2 7-1 13-8 13zM28.5 18q3.5 4 7 0M32 27v31M32 42q-8-2-11-9 8 0 11 9zM32 49q8-2 11-9-8 0-11 9z"/></svg>
+      <svg class="doodle doodle--champagne doodle--r doodle--t4" viewBox="0 0 64 64" data-drift="0.14"><g transform="rotate(-14 24 50)"><path d="M18 8h12l-1 15a5 5 0 0 1-10 0zM24 28v18M19 46h10M19 15h10"/></g><g transform="rotate(14 40 50)"><path d="M34 8h12l-1 15a5 5 0 0 1-10 0zM40 28v18M35 46h10M35 15h10"/></g><g class="doodle__steam"><circle cx="32" cy="7" r="1.3"/><circle cx="35" cy="2.5" r="1"/><path d="M28 4l-2-2M37 8l2-1"/></g></svg>
     </div>
     <div class="container">
       <p class="eyebrow reveal">Jak to celé začalo</p>
@@ -209,9 +221,9 @@
             <!-- mountain with flag -->
             <svg viewBox="0 0 48 48"><path d="M3 40 17 17l7 10 6-8 15 21z"/><path d="M17 17V6l8 3-8 3"/><path d="m13 23.5 4 2 3-2"/></svg>
           </div>
-          <h3>Budoucí Gajdošovi</h3>
+          <h3>Co nás spojuje</h3>
           <p class="about__tag">hory &amp; lezení</p>
-          <p>Co nás spojuje — skály, hřebeny, víkendy pod stanem a lano, které držíme jeden druhému.</p>
+          <p>Skály, hřebeny, víkendy pod stanem a lano, které držíme jeden druhému.</p>
         </article>
 
         <article class="about__card reveal">
@@ -261,10 +273,10 @@
   <!-- EDIT: put your photos into images/ as gallery-1.jpg … gallery-6.jpg
        (or change the file names below). Add or remove <figure> blocks as needed. -->
   <section class="section gallery" id="gallery">
-    <!-- Hand-drawn nature & camping doodles (drift on scroll) -->
+    <!-- Hand-drawn wedding doodles (draw in & drift on scroll) -->
     <div class="doodles" aria-hidden="true">
-      <svg class="doodle doodle--pine doodle--l doodle--t1" viewBox="0 0 64 64" data-drift="0.12"><path d="M32 4 20 22h7L16 37h9L12 54h40L39 37h9L37 22h7zM32 54v8"/></svg>
-      <svg class="doodle doodle--compass doodle--r doodle--t3" viewBox="0 0 64 64" data-drift="-0.14"><circle cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="19"/><path d="M32 15l5 17-5 17-5-17zM27 32h10M32 4v4M32 56v4M4 32h4M56 32h4"/></svg>
+      <svg class="doodle doodle--camera doodle--l doodle--t1" viewBox="0 0 64 64" data-drift="0.12"><rect x="8" y="22" width="48" height="30" rx="4"/><circle cx="32" cy="37" r="9"/><circle cx="32" cy="37" r="4.5"/><path d="M22 22l3-6h14l3 6M46 28h4"/></svg>
+      <svg class="doodle doodle--heart doodle--r doodle--t3" viewBox="0 0 64 64" data-drift="-0.14"><path d="M32 54C24 48 8 38 8 23 8 15 14 10 20.5 10 26 10 30 13.5 32 18 34 13.5 38 10 43.5 10 50 10 56 15 56 23 56 38 40 48 32 54z"/></svg>
     </div>
     <div class="ridge" aria-hidden="true">
       <svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 80V52l120-30 80 22 120-38 110 34 110-24 120 34 120-42 120 36 110-20 130 32 120-42 100 26 80-12v62z"/></svg>
@@ -287,11 +299,11 @@
 
   <!-- ============ WEDDING DAY ============ -->
   <section class="section details" id="details">
-    <!-- Hand-drawn nature & camping doodles (drift on scroll) -->
+    <!-- Hand-drawn wedding doodles (draw in & drift on scroll) -->
     <div class="doodles" aria-hidden="true">
-      <svg class="doodle doodle--lantern doodle--l doodle--t1" viewBox="0 0 64 64" data-drift="0.15"><path d="M28 16v-3a4 4 0 0 1 8 0v3M23 16h18l-3 5v23l3 5H23l3-5V21zM26 21h12M26 44h12"/><path class="doodle__flame" d="M32 28q-4 4 0 9 4-5 0-9z"/></svg>
-      <svg class="doodle doodle--boots doodle--r doodle--t2" viewBox="0 0 64 64" data-drift="-0.1"><path d="M10 52V24h12l1 10 12 7q6 3 6 8v3zM10 52h31M14 24v-4h8v4M22 30h-4M22 35h-4"/><path d="M44 26l3-1M46 33h3"/></svg>
-      <svg class="doodle doodle--fire doodle--l doodle--t4" viewBox="0 0 64 64" data-drift="-0.14"><path d="M14 56l36-10M14 46l36 10"/><path class="doodle__flame" d="M32 44c-9-3-10-12-3-21 1 5 4 7 6 3 6 7 6 15-3 18z"/><path class="doodle__flame" d="M32 44c-3-2-3.5-6 0-10 2.5 3.5 3 7 0 10z"/></svg>
+      <svg class="doodle doodle--cake doodle--l doodle--t1" viewBox="0 0 64 64" data-drift="0.15"><path d="M10 56h44"/><rect x="14" y="40" width="36" height="16" rx="1.5"/><rect x="19" y="29" width="26" height="11" rx="1.5"/><rect x="24" y="20" width="16" height="9" rx="1.5"/><path d="M14 45q3 3 6 0t6 0 6 0 6 0 6 0 6 0M19 33q2.6 2.5 5.2 0t5.2 0 5.2 0 5.2 0 5.2 0M32 20v-5"/><path class="doodle__beat" d="M32 14q-3.5-2.5-3.5-5a1.75 1.75 0 0 1 3.5-.5 1.75 1.75 0 0 1 3.5.5q0 2.5-3.5 5z"/></svg>
+      <svg class="doodle doodle--bowtie doodle--r doodle--t2" viewBox="0 0 64 64" data-drift="-0.1"><path d="M28 28 10 20v24l18-8zM36 28l18-8v24l-18-8z"/><rect x="28" y="27" width="8" height="10" rx="2"/><path d="M15 26v12M49 26v12"/></svg>
+      <svg class="doodle doodle--bells doodle--l doodle--t4" viewBox="0 0 64 64" data-drift="-0.14"><path d="M32 10v6M20 44c0-15 4-28 12-28s12 13 12 28zM16 44h32M29 48a3 3 0 0 0 6 0"/><path class="doodle__steam" d="M10 20l-4-2M10 28H5M54 20l4-2M54 28h5"/></svg>
     </div>
     <div class="ridge" aria-hidden="true">
       <svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 80V40l90 18 130-44 100 30 140-36 90 26 130-30 120 40 110-22 140 34 100-28 120 24 110-30 60 12v66z"/></svg>
@@ -395,9 +407,9 @@
 
   <!-- ============ RSVP ============ -->
   <section class="section rsvp" id="rsvp">
-    <!-- Hand-drawn nature & camping doodles (drift on scroll) -->
+    <!-- Hand-drawn wedding doodles (draw in & drift on scroll) -->
     <div class="doodles" aria-hidden="true">
-      <svg class="doodle doodle--moon doodle--r doodle--t1" viewBox="0 0 64 64" data-drift="0.16"><path d="M40 8a22 22 0 1 0 16 36A18 18 0 0 1 40 8z"/><path d="M14 12v6M11 15h6M54 20v4M52 22h4"/></svg>
+      <svg class="doodle doodle--envelope doodle--r doodle--t1" viewBox="0 0 64 64" data-drift="0.16"><rect x="8" y="22" width="48" height="32" rx="2"/><path d="M8 24l24 17 24-17M8 52l18-14M56 52 38 38"/><path class="doodle__beat" d="M32 16q-6-4-6-7.5a3 3 0 0 1 6-1.5 3 3 0 0 1 6 1.5q0 3.5-6 7.5z"/></svg>
     </div>
     <div class="ridge" aria-hidden="true">
       <svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 80V48l140-26 90 20 130-40 120 38 100-16 130 32 120-46 110 30 120-14 130 30 100-36 150 26v84z"/></svg>

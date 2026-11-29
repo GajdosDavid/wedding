@@ -66,7 +66,7 @@ if (!reduceMotion && layers.length) {
   }, { passive: true });
 }
 
-// ---------- Nature doodles: draw in on view, drift gently on scroll ----------
+// ---------- Wedding doodles: draw in on view, drift gently on scroll ----------
 const doodles = [...document.querySelectorAll('.doodle')];
 if (!reduceMotion && doodles.length) {
   doodles.forEach((d) => {
