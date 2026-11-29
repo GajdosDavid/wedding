@@ -249,8 +249,9 @@ p { margin: 0 0 1em; }
   z-index: 1;
   display: block;
   width: 100%;
-  flex: 1 0 clamp(200px, 40vh, 460px);
-  margin: -4vh 0 -1px;
+  /* At least 400/1440 of the width (the viewBox ratio), so "slice" crops the sides, never the peaks */
+  flex: 1 0 max(clamp(200px, 40vh, 460px), 27.8vw);
+  margin: 1rem 0 -1px;
 }
 .hero__mountains .layer { will-change: transform; }
 .sun { fill: #ffe0b8; opacity: .85; }
