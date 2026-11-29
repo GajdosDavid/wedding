@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2b3a"/>
+      <stop offset=".6" stop-color="#34496a"/>
+      <stop offset="1" stop-color="#d4917a"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#sky)"/>
+  <!-- two peaks leaning together (Leona & David) -->
+  <path d="M0 58 21 25l11 14 10-11 22 30v6H0z" fill="#7f86a3"/>
+  <path d="M0 58 21 25l11 14L18 64H0z" fill="#4a5d73"/>
+  <path d="M32 39 42 28l22 30v6H18z" fill="#4a5d73" opacity=".55"/>
+  <!-- snow caps -->
+  <path d="m21 25-5.2 8.2 3-1.2 2.2 2 2.4-2 2.6.9z" fill="#f4ece6"/>
+  <path d="m42 28-4.3 4.8 2.4-.8 1.9 1.7 2-1.6 2.3.6z" fill="#f4ece6"/>
+  <!-- heart rising between them like the sun -->
+  <path d="M32 24.5c-6-4.2-9-7.4-9-11a4.6 4.6 0 0 1 9-1.6 4.6 4.6 0 0 1 9 1.6c0 3.6-3 6.8-9 11z" fill="#f0b98d"/>
+</svg>

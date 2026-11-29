@@ -18,7 +18,7 @@
 
   --night: #1c2b3a;
 
-  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --serif: "Lora", Georgia, "Times New Roman", serif;
   --sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --radius: 6px;
@@ -231,7 +231,7 @@ p { margin: 0 0 1em; }
 }
 .hero__names {
   font-size: clamp(3.2rem, min(11vw, 13vh), 7.2rem);
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: -.01em;
   text-shadow: 0 2px 30px rgba(0,0,0,.25);
 }
@@ -251,7 +251,7 @@ p { margin: 0 0 1em; }
   margin: clamp(1rem, 3vh, 1.8rem) 0 clamp(1.2rem, 3.5vh, 2.2rem);
 }
 .countdown div { display: flex; flex-direction: column; align-items: center; min-width: 3.4rem; }
-.countdown span { font-family: var(--serif); font-size: clamp(1.9rem, 6vw, 2.8rem); line-height: 1; font-weight: 300; }
+.countdown span { font-family: var(--serif); font-size: clamp(1.9rem, 6vw, 2.8rem); line-height: 1; font-weight: 400; }
 .countdown small { font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; opacity: .8; margin-top: .45rem; }
 
 .hero__mountains {
@@ -288,12 +288,41 @@ p { margin: 0 0 1em; }
 .couple__skin { fill: #e2ad86; }
 .couple__arm { fill: none; stroke: #e2ad86; stroke-width: 2.2; stroke-linecap: round; }
 .couple__arm--david { stroke-width: 2.8; }
-.couple__shirt { fill: var(--pine); }
-.couple__top { fill: var(--sunset); }
+.couple__shirt { fill: #7a4f9e; }
+.couple__top { fill: #e88aa8; }
 .couple__jeans { fill: #5a7398; }
 .couple__shoe { fill: #141414; }
 .couple__hair--brown { fill: #5a3a24; }
 .couple__hair--blonde { fill: #ecca7e; }
+
+/* The Passat — change --car to match the real paint */
+.car { --car: #17191c; }
+.car__body { fill: var(--car); }
+.car__glass { fill: #5d6b78; }
+.car__pillar { fill: none; stroke: var(--car); stroke-width: 2.4; }
+.car__line { fill: none; stroke: rgba(255,255,255,.16); stroke-width: .6; }
+.car__roofrail { fill: none; stroke: #9aa3ab; stroke-width: 1.4; stroke-linecap: round; }
+.car__mirror { fill: var(--car); }
+.car__head { fill: #f6e7c4; }
+.car__tail { fill: #c0392b; }
+.car__tyre { fill: #141414; }
+.car__rim { fill: #b9c0c6; }
+.car__pipe { stroke: #7d848a; stroke-width: 1.3; stroke-linecap: round; }
+/* exhaust puffs drifting back and up */
+.car__smoke circle {
+  fill: #d9dde0;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: puff 2.4s ease-out infinite;
+}
+.car__smoke circle:nth-child(2) { animation-delay: .8s; }
+.car__smoke circle:nth-child(3) { animation-delay: 1.6s; }
+@keyframes puff {
+  0% { opacity: 0; transform: translate(0, 0) scale(.4); }
+  15% { opacity: .85; }
+  100% { opacity: 0; transform: translate(20px, -12px) scale(3); }
+}
 
 /* ---------- Sections ---------- */
 .section {
@@ -473,12 +502,12 @@ p { margin: 0 0 1em; }
   padding: 0 0 3rem 3rem;
   text-align: left;
 }
-/* rope — segment from one bolt to the next */
+/* rope — runs from the bottom edge of this bolt to the top edge of the next one */
 .route__pitch:not(:last-child)::after {
   content: "";
   position: absolute;
-  top: 1rem;
-  bottom: -.4rem;
+  top: calc(.35rem + 20px);
+  bottom: -.35rem;
   right: -2px;
   width: 4px;
   border-radius: 3px;
@@ -489,6 +518,8 @@ p { margin: 0 0 1em; }
   );
 }
 .route__pitch:nth-child(even):not(:last-child)::after { right: auto; left: -2px; }
+/* last segment reaches into the summit triangle's tip (the triangle is drawn over it) */
+.route__pitch:nth-last-child(2)::after { bottom: -.6rem; }
 .route__pitch--summit { padding-bottom: 0; }
 /* bolt / quickdraw */
 .route__pitch::before {
@@ -501,7 +532,6 @@ p { margin: 0 0 1em; }
   border-radius: 50%;
   border: 3px solid var(--granite);
   background: var(--snow);
-  box-shadow: 0 0 0 5px var(--snow);
 }
 .route__pitch:nth-child(even)::before { right: auto; left: -10px; }
 /* summit */
@@ -552,33 +582,9 @@ p { margin: 0 0 1em; }
 .dog__collar { fill: none; stroke: var(--sunset); stroke-width: 3.5; stroke-linecap: round; }
 .dog__eye { fill: #fff; opacity: .85; }
 .dog--hero .dog__tail-wrap { animation: wag 1.6s ease-in-out infinite; }
-.dog-card:hover .dog__tail-wrap { animation: wag .35s ease-in-out infinite; }
 @keyframes wag {
   0%, 100% { transform: rotate(-10deg); }
   50% { transform: rotate(12deg); }
-}
-
-.dog-card {
-  display: flex;
-  align-items: center;
-  gap: clamp(1.5rem, 4vw, 3rem);
-  max-width: 760px;
-  margin: 3rem auto 0;
-  padding: 1.8rem clamp(1.5rem, 4vw, 2.5rem);
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-.dog-card__art { flex: none; width: 200px; height: auto; overflow: visible; }
-.dog-card__ground { stroke: #cfc5b4; stroke-width: .8; stroke-dasharray: 2 3; }
-.dog-card h3 { font-size: 1.9rem; }
-.dog-card .about__tag { margin: 0 0 .2rem; }
-.dog-card__text { flex: 1; }
-.dog-card__text p:last-child { margin: .6rem 0 0; color: var(--muted); font-size: .97rem; }
-
-@media (max-width: 600px) {
-  .dog-card { flex-direction: column; text-align: center; }
-  .dog-card__art { width: 180px; }
 }
 
 /* ---------- Gallery ---------- */
@@ -718,6 +724,77 @@ p { margin: 0 0 1em; }
 .info h4 { font-size: 1.45rem; margin-bottom: .6rem; color: var(--forest); }
 .info p { color: var(--muted); font-size: .98rem; margin: 0; }
 
+/* Gift: bank details + QR payment code */
+.gift { display: flex; flex-direction: column; gap: 1.4rem; margin-top: 1.3rem; }
+.gift__details { display: flex; flex-direction: column; gap: .45rem; }
+.gift__label { color: var(--muted); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; }
+/* the whole account number is one button: click anywhere to copy */
+.gift__copy {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  width: 100%;
+  max-width: 100%;
+  padding: .55rem .7rem .55rem .95rem;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color .2s, box-shadow .2s;
+}
+.gift__copy:hover { border-color: var(--sunset); box-shadow: 0 2px 10px rgba(200,116,63,.15); }
+.gift__copy:focus-visible { outline: 2px solid var(--sunset); outline-offset: 2px; }
+.gift__account { font-weight: 500; font-size: 1rem; letter-spacing: .03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gift__icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--sunset);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gift__icon--done { display: none; stroke-width: 2.4; }
+.gift__copy.is-copied { border-color: var(--pine); }
+.gift__copy.is-copied .gift__icon--copy { display: none; }
+.gift__copy.is-copied .gift__icon--done { display: block; stroke: var(--pine); }
+/* small bubble above the field */
+.gift__toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  padding: .2rem .6rem;
+  font-size: .75rem;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--forest);
+  border-radius: 999px;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity .2s, transform .2s;
+  pointer-events: none;
+}
+.gift__copy.is-copied .gift__toast { opacity: 1; transform: translate(-50%, 0); }
+.gift__qr {
+  align-self: center;
+  flex: none;
+  width: 150px;
+  height: 150px;
+  margin: 0;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.gift__qr img { width: 100%; height: 100%; }
+.gift__qr.ph { padding: 0; }
+.gift__qr.ph::after { content: "Sem přijde QR kód"; font-size: .9rem; text-align: center; padding: 1rem; }
+
 .map { margin-top: 4.5rem; text-align: center; }
 .map iframe {
   width: 100%;
@@ -759,6 +836,23 @@ p { margin: 0 0 1em; }
 .rsvp__text { font-size: 1.1rem; margin-bottom: 2.5rem; }
 .rsvp__text strong { color: #fff; font-weight: 500; }
 .rsvp__contact { margin-top: 2.5rem; font-size: .92rem; color: #b4bdb5; }
+.rsvp__contact p { margin-bottom: 1rem; }
+.contacts {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 520px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem 1.5rem;
+}
+.contacts li { display: flex; flex-direction: column; gap: .1rem; }
+.contacts span { font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--peach); }
+.contacts a { color: #e9ece6; text-decoration: none; font-size: 1rem; white-space: nowrap; }
+.contacts a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 420px) {
+  .contacts { grid-template-columns: 1fr; }
+}
 
 /* ---------- Footer ---------- */
 .footer {
@@ -779,6 +873,7 @@ p { margin: 0 0 1em; }
 }
 .footer__names { font-family: var(--serif); font-size: 2rem; margin-bottom: .2rem; }
 .footer__names span { font-style: italic; color: var(--sunset); }
+.footer__family { font-size: .78rem; letter-spacing: .38em; text-transform: uppercase; color: var(--peach); margin: 0 0 .9rem; }
 .footer__date { color: #9fa9a2; letter-spacing: .25em; font-size: .85rem; margin: 0; }
 
 /* ---------- Easter egg: Leona used to dance ---------- */
@@ -853,4 +948,58 @@ p { margin: 0 0 1em; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .dog__tail-wrap { animation: none !important; }
+  .car__smoke { display: none; }
+}
+
+/* ---------- Nature & camping doodles in the section margins ---------- */
+.section > .container { position: relative; z-index: 1; }
+.doodles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.doodle {
+  --size: clamp(64px, 8vw, 120px);
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  fill: none;
+  stroke: var(--pine);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .3;
+  will-change: transform;
+}
+.rsvp .doodle { stroke: var(--peach); opacity: .35; }
+/* sit in the margin beside the 1100px container; on narrower screens peek in from the edge */
+.doodle--l { left: max(-18px, calc(50% - 550px - var(--size) - 3vw)); }
+.doodle--r { right: max(-18px, calc(50% - 550px - var(--size) - 3vw)); }
+.doodle--t1 { top: 10%; }
+.doodle--t2 { top: 32%; }
+.doodle--t3 { top: 56%; }
+.doodle--t4 { top: 80%; }
+
+/* lines draw themselves when the doodle scrolls into view (pathLength set in JS) */
+.doodle.js-draw * { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.4s ease-in-out; }
+.doodle.is-drawn * { stroke-dashoffset: 0; }
+.doodle.is-drawn .doodle__flame { animation: flicker 2.2s ease-in-out 2.4s infinite; }
+.doodle.is-drawn .doodle__steam { animation: steam 3s ease-in-out 2.4s infinite; }
+.doodle__flame, .doodle__steam { transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes flicker {
+  0%, 100% { transform: scale(1, 1); }
+  30% { transform: scale(.94, 1.06) rotate(-2deg); }
+  60% { transform: scale(1.04, .95) rotate(2deg); }
+}
+@keyframes steam {
+  0%, 100% { opacity: 1; transform: translateY(0); }
+  50% { opacity: .35; transform: translateY(-3px); }
+}
+
+@media (max-width: 760px) {
+  .doodle { --size: 56px; opacity: .2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .doodle * { animation: none !important; }
 }

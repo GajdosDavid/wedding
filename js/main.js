@@ -66,11 +66,71 @@ if (!reduceMotion && layers.length) {
   }, { passive: true });
 }
 
+// ---------- Nature doodles: draw in on view, drift gently on scroll ----------
+const doodles = [...document.querySelectorAll('.doodle')];
+if (!reduceMotion && doodles.length) {
+  doodles.forEach((d) => {
+    d.querySelectorAll('path, circle').forEach((el) => el.setAttribute('pathLength', '1'));
+    d.classList.add('js-draw');
+  });
+  const drawObserver = new IntersectionObserver(
+    (entries) => entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-drawn');
+        drawObserver.unobserve(entry.target);
+      }
+    }),
+    { threshold: 0.4 }
+  );
+  doodles.forEach((d) => drawObserver.observe(d));
+
+  let doodleTicking = false;
+  const drift = () => {
+    const mid = window.innerHeight / 2;
+    doodles.forEach((d) => {
+      const box = d.getBoundingClientRect();
+      const applied = parseFloat(d.dataset.shift || 0);
+      const top = box.top - applied; // position without the drift
+      if (top > window.innerHeight + 200 || top + box.height < -200) return;
+      const shift = (top + box.height / 2 - mid) * parseFloat(d.dataset.drift);
+      d.dataset.shift = shift;
+      d.style.transform = `translateY(${shift}px)`;
+    });
+    doodleTicking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!doodleTicking) {
+      requestAnimationFrame(drift);
+      doodleTicking = true;
+    }
+  }, { passive: true });
+  drift();
+}
+
 // ---------- Photo placeholders (until real photos are added) ----------
-document.querySelectorAll('.story__photo img, .gallery__item img').forEach((img) => {
+document.querySelectorAll('.story__photo img, .gallery__item img, .gift__qr img').forEach((img) => {
   const markMissing = () => img.parentElement.classList.add('ph');
   if (img.complete && img.naturalWidth === 0) markMissing();
   else img.addEventListener('error', markMissing);
+});
+
+// ---------- Gift: copy account number ----------
+document.querySelectorAll('.gift__copy').forEach((btn) => {
+  const toast = btn.querySelector('.gift__toast');
+  let resetTimer;
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy);
+      toast.textContent = 'Zkopírováno';
+    } catch {
+      // no clipboard access (e.g. old browser): select the number for manual copying
+      window.getSelection().selectAllChildren(btn.querySelector('.gift__account'));
+      toast.textContent = 'Označeno — zkopírujte ručně';
+    }
+    btn.classList.add('is-copied');
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => btn.classList.remove('is-copied'), 2000);
+  });
 });
 
 // ---------- Gallery lightbox ----------
