@@ -46,6 +46,56 @@ const tick = () => {
 const timer = setInterval(tick, 1000);
 tick();
 
+// ---------- Sky by time of day ----------
+// Approximate sunrise/sunset for Czechia (≈50°N) from the date, in the visitor's local clock.
+// Day = sun high, dusk/dawn = the sunset look (±50 min around sunrise/sunset), night = moon.
+// Preview a phase with ?sky=day | dusk | night in the URL.
+const heroEl = document.querySelector('.hero');
+const sunEl = document.querySelector('.sun');
+const moonEl = document.querySelector('.moon');
+const SKY_LOW = 150; // centre of the sun/moon just above the peaks
+const SKY_RISE = 115; // how much higher it gets at its highest point (noon / middle of the night)
+
+const skyState = (now = new Date()) => {
+  const start = new Date(now.getFullYear(), 0, 1);
+  const dayOfYear = (now - start) / 86400000;
+  const halfDay = 6.05 + 2.05 * Math.sin((2 * Math.PI * (dayOfYear - 80)) / 365); // hours
+  const dst = now.getTimezoneOffset() < start.getTimezoneOffset() ? 1 : 0;
+  const noon = 12.2 + dst;
+  const hour = now.getHours() + now.getMinutes() / 60;
+  const sunrise = noon - halfDay;
+  const sunset = noon + halfDay;
+  const twilight = 50 / 60;
+
+  const forced = new URLSearchParams(location.search).get('sky');
+  if (forced === 'day') return { phase: 'day', height: 1 };
+  if (forced === 'dusk') return { phase: 'dusk', height: 0 };
+  if (forced === 'night') return { phase: 'night', height: 1 };
+
+  // 0 → 1 → 0 over the day (sun) or over the night (moon)
+  const arc = (t) => Math.sin(Math.PI * Math.min(1, Math.max(0, t)));
+  if (hour > sunset + twilight || hour < sunrise - twilight) {
+    const nightStart = sunset + twilight;
+    const nightLength = 24 - 2 * halfDay - 2 * twilight;
+    const t = (((hour - nightStart) % 24) + 24) % 24 / nightLength;
+    return { phase: 'night', height: arc(t) };
+  }
+  if (hour < sunrise + twilight || hour > sunset - twilight) return { phase: 'dusk', height: 0 };
+  const t = (hour - (sunrise + twilight)) / (sunset - sunrise - 2 * twilight);
+  return { phase: 'day', height: arc(t) };
+};
+const applySky = () => {
+  const { phase, height } = skyState();
+  heroEl.classList.remove('hero--day', 'hero--dusk', 'hero--night');
+  heroEl.classList.add(`hero--${phase}`);
+  const lift = SKY_RISE * height;
+  sunEl.setAttribute('cy', SKY_LOW - lift);
+  moonEl.setAttribute('transform', `translate(0 ${-lift})`);
+};
+applySky();
+requestAnimationFrame(() => requestAnimationFrame(() => heroEl.classList.add('sky-ready')));
+setInterval(applySky, 5 * 60 * 1000);
+
 // ---------- Mountain parallax ----------
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const layers = document.querySelectorAll('.hero__mountains [data-speed]');

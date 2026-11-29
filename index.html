@@ -61,7 +61,18 @@
 
     <!-- Mountains — layers move at different speeds on scroll (parallax) -->
     <svg class="hero__mountains" viewBox="-455 50 2240 350" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <circle class="sun" cx="1000" cy="150" r="56" data-speed="0.45"/>
+      <!-- Sky follows the visitor's local time (js: "Sky by time of day"): sun by day and at dusk, moon at night -->
+      <g class="sky-body" data-speed="0.45">
+        <circle class="sun" cx="1000" cy="150" r="56"/>
+        <g class="moon">
+          <radialGradient id="moonGlow">
+            <stop offset="35%" stop-color="#f6efd8" stop-opacity=".22"/>
+            <stop offset="100%" stop-color="#f6efd8" stop-opacity="0"/>
+          </radialGradient>
+          <circle class="moon__glow" cx="1000" cy="150" r="95"/>
+          <path class="moon__disc" d="M1000 108a42 42 0 1 0 34 66.7A34 34 0 0 1 1000 108z"/>
+        </g>
+      </g>
       <g class="layer layer--far" data-speed="0.32">
         <path d="M-520 290-400 230-300 170-190 240-80 200 0 300 120 210l80 40 130-120 90 70 100-50 120-90 120 110 100-50 120 80 120-90 120 80 120-50 100 60 100 60 120-110 100 80 80-40v210H-520z"/>
         <path class="snow" d="M640 60 600 90l15-4 13 10 14-10 14 9 16.7-5zM330 130l-27 25 13-4 11 9 13-10 10 7 12-2zm770-20-33 25 13-4 12 8 12-9 14 7 19-2z"/>

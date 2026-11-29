@@ -267,7 +267,36 @@ p { margin: 0 0 1em; }
   margin: clamp(.25rem, 1.5vh, 1rem) 0 -1px;
 }
 .hero__mountains .layer { will-change: transform; }
+/* let the sun/moon rise above the top edge of the mountain picture (it stays behind the text, z-index 2) */
+.hero__mountains { overflow: visible; }
 .sun { fill: #ffe0b8; opacity: .85; }
+
+/* ---- Sky by time of day (class set in js: hero--day / hero--dusk / hero--night) ---- */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.hero--day::before {
+  opacity: 1;
+  background: linear-gradient(to bottom, #2d5a88 0%, #4a7cab 32%, #7fa8cc 56%, #bcd5e6 76%, #ecdfc6 92%);
+}
+.hero--night::before {
+  opacity: 1;
+  background: linear-gradient(to bottom, #0c1520 0%, #15233a 35%, #243653 62%, #34486a 85%);
+}
+.hero--day .hero__stars { opacity: 0; }
+.hero--night .hero__stars { opacity: 1; inset: 0 0 35% 0; }
+.hero--day .sun { fill: #fff4d6; opacity: 1; }
+.moon { opacity: 0; }
+/* fade only when the phase changes while the page is open, not on load */
+.hero.sky-ready::before, .hero.sky-ready .hero__stars, .hero.sky-ready .sun, .hero.sky-ready .moon { transition: opacity 1.2s ease; }
+.moon__glow { fill: url(#moonGlow); }
+.moon__disc { fill: #f3ecd6; }
+.hero--night .sun { opacity: 0; }
+.hero--night .moon { opacity: 1; }
 .layer--far > path:first-child { fill: #7f86a3; }
 .layer--far .snow { fill: #f4ece6; opacity: .9; }
 .layer--mid > path:first-child { fill: #4a5d73; }
