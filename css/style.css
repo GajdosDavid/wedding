@@ -327,6 +327,9 @@ p { margin: 0 0 1em; }
 .couple__shoe { fill: #141414; }
 .couple__hair--brown { fill: #5a3a24; }
 .couple__hair--blonde { fill: #ecca7e; }
+.couple__eye { fill: #2a1d14; }
+.couple__smile { fill: none; stroke: #8a4b3a; stroke-width: .45; stroke-linecap: round; }
+.couple__blush { fill: #e58f7a; opacity: .5; }
 /* both wave at the guests every few seconds: the forearm swings around the elbow */
 .couple__wave { transform-box: fill-box; transform-origin: 50% 100%; animation: wave 4s ease-in-out infinite; }
 .couple__wave--leona { animation-delay: .5s; }
