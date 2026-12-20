@@ -19,14 +19,16 @@
   --night: #1c2b3a;
 
   --serif: "Lora", Georgia, "Times New Roman", serif;
+  --gold: #b3924f;
+  --gold-light: #e2cc94;
   --sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --radius: 6px;
   --nav-h: 72px;
 
   /* small peak used in heading dividers */
-  --peak: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 20'%3E%3Cpath d='M1 19 11 4l5 7 4-5 11 13z' fill='none' stroke='%23c8743f' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");
-  --heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 20'%3E%3Cpath d='M16 18C12.5 15.5 6.5 12 6.5 7.5 6.5 5 8.5 3 11 3 13.3 3 15 4.4 16 6.4 17 4.4 18.7 3 21 3 23.5 3 25.5 5 25.5 7.5 25.5 12 19.5 15.5 16 18z' fill='none' stroke='%23c8743f' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --peak: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 20'%3E%3Cpath d='M1 19 11 4l5 7 4-5 11 13z' fill='none' stroke='%23b3924f' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 20'%3E%3Cpath d='M16 18C12.5 15.5 6.5 12 6.5 7.5 6.5 5 8.5 3 11 3 13.3 3 15 4.4 16 6.4 17 4.4 18.7 3 21 3 23.5 3 25.5 5 25.5 7.5 25.5 12 19.5 15.5 16 18z' fill='none' stroke='%23b3924f' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");
   --peak-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 20'%3E%3Cpath d='M1 19 11 4l5 7 4-5 11 13z' fill='none' stroke='%23f0b98d' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
@@ -236,7 +238,7 @@ p { margin: 0 0 1em; }
   letter-spacing: -.01em;
   text-shadow: 0 2px 30px rgba(0,0,0,.25);
 }
-.hero__names .amp { font-style: italic; color: var(--peach); padding: 0 .08em; }
+.hero__names .amp { font-style: italic; color: var(--gold-light); padding: 0 .08em; }
 .hero__date {
   font-family: var(--serif);
   font-style: italic;
@@ -392,7 +394,7 @@ p { margin: 0 0 1em; }
   font-size: .75rem;
   letter-spacing: .35em;
   text-transform: uppercase;
-  color: var(--sunset);
+  color: var(--gold);
   margin-bottom: .6rem;
 }
 .section__title { text-align: center; font-size: clamp(2.5rem, 6vw, 3.6rem); }
@@ -403,10 +405,10 @@ p { margin: 0 0 1em; }
   margin: 1.4rem auto 3.5rem;
   background:
     var(--peak) center / 32px 20px no-repeat,
-    linear-gradient(var(--sunset), var(--sunset)) left 75% / 50px 1px no-repeat,
-    linear-gradient(var(--sunset), var(--sunset)) right 75% / 50px 1px no-repeat;
+    linear-gradient(to left, var(--gold), transparent) left 75% / 50px 1px no-repeat,
+    linear-gradient(to right, var(--gold), transparent) right 75% / 50px 1px no-repeat;
 }
-.divider--heart { background-image: var(--heart), linear-gradient(var(--sunset), var(--sunset)), linear-gradient(var(--sunset), var(--sunset)); }
+.divider--heart { background-image: var(--heart), linear-gradient(to left, var(--gold), transparent), linear-gradient(to right, var(--gold), transparent); }
 .divider--light {
   background:
     var(--peak-light) center / 32px 20px no-repeat,
@@ -445,6 +447,7 @@ p { margin: 0 0 1em; }
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: 200px 200px var(--radius) var(--radius); /* arch shape */
+  box-shadow: 0 0 0 7px var(--snow), 0 0 0 8px var(--gold);
 }
 .story__photo img { width: 100%; height: 100%; object-fit: cover; }
 .story__text p { font-size: 1.06rem; }
@@ -482,11 +485,14 @@ p { margin: 0 0 1em; }
 .about__card {
   background: #fff;
   border: 1px solid var(--line);
+  outline: 1px solid rgba(179, 146, 79, .45);
+  outline-offset: -8px;
   border-radius: var(--radius);
   padding: 2.5rem 1.8rem 2rem;
   text-align: center;
 }
 .about__card--together {
+  outline-color: rgba(226, 204, 148, .4);
   background: var(--forest) url("../images/topo.svg") center / cover no-repeat;
   color: #eef0ea;
   border-color: var(--forest);
@@ -700,6 +706,8 @@ p { margin: 0 0 1em; }
 .card {
   background: #fff;
   border: 1px solid var(--line);
+  outline: 1px solid rgba(179, 146, 79, .45);
+  outline-offset: -8px;
   border-radius: var(--radius);
   padding: 2.5rem 1.5rem 2rem;
   text-align: center;
@@ -926,7 +934,7 @@ p { margin: 0 0 1em; }
   margin-bottom: .6rem;
 }
 .footer__names { font-family: var(--serif); font-size: 2rem; margin-bottom: .2rem; }
-.footer__names span { font-style: italic; color: var(--sunset); }
+.footer__names span { font-style: italic; color: var(--gold-light); }
 .footer__family { font-size: .78rem; letter-spacing: .38em; text-transform: uppercase; color: var(--peach); margin: 0 0 .9rem; }
 .footer__date { color: #9fa9a2; letter-spacing: .25em; font-size: .85rem; margin: 0; }
 
@@ -1055,8 +1063,6 @@ p { margin: 0 0 1em; }
 
 @media (max-width: 760px) {
   .doodles { display: none; } /* no side margins on phones, they just cover the text */
-  /* the mountains get cropped to the middle on narrow screens: pull the sun/moon in so it stays in view */
-  .sky-pos { transform: translateX(-180px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .doodle * { animation: none !important; }

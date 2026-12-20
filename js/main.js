@@ -89,10 +89,18 @@ const applySky = () => {
   heroEl.classList.remove('hero--day', 'hero--dusk', 'hero--night');
   heroEl.classList.add(`hero--${phase}`);
   const lift = SKY_RISE * height;
+  // Narrow screens crop the mountains to the middle (viewBox centre x=665): keep the sun/moon
+  // at x=1000 if that's visible, otherwise pull it in to 80 % of the visible half-width.
+  const svg = sunEl.ownerSVGElement.getBoundingClientRect();
+  const visibleHalf = svg.width / 2 / Math.max(svg.width / 2240, svg.height / 350);
+  const x = 665 + Math.min(335, 0.8 * visibleHalf);
+  sunEl.setAttribute('cx', x);
   sunEl.setAttribute('cy', SKY_LOW - lift);
-  moonEl.setAttribute('transform', `translate(0 ${-lift})`);
+  moonEl.setAttribute('transform', `translate(${x - 1000} ${-lift})`);
 };
 applySky();
+addEventListener('resize', applySky);
+addEventListener('load', applySky); // layout (fonts) settles after the first call
 requestAnimationFrame(() => requestAnimationFrame(() => heroEl.classList.add('sky-ready')));
 setInterval(applySky, 5 * 60 * 1000);
 
