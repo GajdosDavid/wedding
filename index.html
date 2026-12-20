@@ -100,7 +100,8 @@
         <!-- pine trees -->
         <path d="m95 345 9-26 9 26zm30-8 7-20 7 20zm260-8 9-28 9 28zm22 6 7-20 7 20zm440 4 8-24 8 24zm265-12 9-28 9 28zm24 8 7-20 7 20zm215 5 8-24 8 24zM-300 340l9-26 9 26zm180 12 8-24 8 24zm1720-7 9-28 9 28zm160-8 7-20 7 20z"/>
       </g>
-      <path class="layer layer--front" d="M-520 400v-24q260-12 520 4 360-30 720-6t720-8q200-4 400 4v28z"/>
+      <!-- ground reaches 30 units below the picture so the layers behind can't show through its anti-aliased bottom edge as a thin line -->
+      <path class="layer layer--front" d="M-520 430v-54q260-12 520 4 360-30 720-6t720-8q200-4 400 4v58z"/>
       <!-- Leona's dog (dachshund x labrador), waiting at the trailhead -->
       <g class="dog dog--hero" transform="translate(525 340.4) scale(.55)">
           <g class="dog__tail-wrap"><path class="dog__tail" d="M32 28Q18 25 12 13"/></g>
