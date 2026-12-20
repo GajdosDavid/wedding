@@ -441,7 +441,19 @@ p { margin: 0 0 1em; }
   display: grid;
   grid-template-columns: 1fr 1.1fr;
   gap: clamp(2rem, 6vw, 5rem);
-  align-items: center;
+  align-items: start;
+}
+/* menu link lands just above the eyebrow, not a full section padding higher */
+#story { scroll-margin-top: calc(-1 * clamp(5rem, 10vw, 8rem) + 1.5rem); }
+
+/* photo sits at the top of its column and stays in view while the text is read */
+.story__figure {
+  position: sticky;
+  top: calc(var(--nav-h) + 2rem);
+  justify-self: center;
+  /* fits below the heading on arrival (4:5 ratio → width = 0.8 × height) */
+  width: min(100%, calc((100svh - 20rem) * .8));
+  margin: .5rem 0 2.5rem;
 }
 .story__photo {
   aspect-ratio: 4 / 5;
@@ -471,7 +483,7 @@ p { margin: 0 0 1em; }
 
 @media (max-width: 760px) {
   .story__grid { grid-template-columns: 1fr; }
-  .story__photo { max-width: 400px; margin-inline: auto; width: 100%; }
+  .story__figure { position: relative; top: auto; width: min(100%, 400px); margin: 0 auto; }
 }
 
 /* About us */
