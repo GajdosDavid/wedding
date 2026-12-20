@@ -457,6 +457,15 @@ p { margin: 0 0 1em; }
   color: var(--sunset);
 }
 
+.story__divider { margin: 2rem auto 1rem; }
+.story__text p.story__signoff {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.4rem;
+  text-align: center;
+  color: var(--sunset-dark);
+}
+
 @media (max-width: 760px) {
   .story__grid { grid-template-columns: 1fr; }
   .story__photo { max-width: 400px; margin-inline: auto; width: 100%; }
