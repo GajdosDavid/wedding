@@ -172,6 +172,12 @@ document.querySelectorAll('.story__photo img, .gallery__item img, .gift__qr img'
   else img.addEventListener('error', markMissing);
 });
 
+// ---------- About: portrait photos (show the icon if a photo is missing) ----------
+document.querySelectorAll('.about__photo').forEach((img) => {
+  if (img.complete && img.naturalWidth === 0) img.remove();
+  else img.addEventListener('error', () => img.remove());
+});
+
 // ---------- Gift: copy account number ----------
 document.querySelectorAll('.gift__copy').forEach((btn) => {
   const toast = btn.querySelector('.gift__toast');
