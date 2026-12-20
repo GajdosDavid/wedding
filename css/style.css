@@ -1043,18 +1043,20 @@ p { margin: 0 0 1em; }
 .doodle.is-drawn .doodle__steam { animation: steam 3s ease-in-out 2.4s infinite; }
 .doodle__steam { transform-box: fill-box; transform-origin: 50% 100%; }
 .doodle__beat { transform-box: fill-box; transform-origin: 50% 50%; }
+@keyframes steam {
+  0%, 100% { opacity: 1; transform: translateY(0); }
+  50% { opacity: .35; transform: translateY(-3px); }
+}
 @keyframes beat {
   0%, 40%, 100% { transform: scale(1); }
   15% { transform: scale(1.15); }
   28% { transform: scale(1.06); }
 }
-@keyframes steam {
-  0%, 100% { opacity: 1; transform: translateY(0); }
-  50% { opacity: .35; transform: translateY(-3px); }
-}
 
 @media (max-width: 760px) {
-  .doodle { --size: 56px; opacity: .2; }
+  .doodles { display: none; } /* no side margins on phones, they just cover the text */
+  /* the mountains get cropped to the middle on narrow screens: pull the sun/moon in so it stays in view */
+  .sky-pos { transform: translateX(-180px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .doodle * { animation: none !important; }
